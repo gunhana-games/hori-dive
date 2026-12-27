@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ホリダイブ｜寝落ちしたら、空から落ちる</title>
+<meta name="description" content="押しているあいだ、眠って空を落ちる。ぶつかる前に、はなして起きる。無料のブラウザゲーム。">
+<meta property="og:title" content="ホリダイブ">
+<meta property="og:description" content="押しているあいだ、眠って空を落ちる。ぶつかる前に、はなして起きる。床をつきぬけるか、起きるか、あなたが決める。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gunhana.com/hori-dive/">
+<meta property="og:image" content="https://gunhana.com/hori-dive/ogp.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://gunhana.com/hori-dive/ogp.png">
+<meta name="twitter:site" content="@gunhana_games">
+<link rel="canonical" href="https://gunhana.com/hori-dive/">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<style>
+@font-face{font-family:Dela;src:url(assets/font.woff2) format('woff2');font-display:block}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#0b1024;overflow:hidden;color:#fff;font-family:Dela,"Yu Gothic UI",sans-serif;user-select:none;-webkit-user-select:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:pointer}
+#ui{position:fixed;inset:0;pointer-events:none;text-align:center;--u:min(1vw * 1.25,.62vh);text-shadow:0 .06em .22em #0009,0 0 .05em #000a}
+#ui>div{position:absolute;left:0;right:0;white-space:nowrap}
+#depth{top:7%;font-size:calc(var(--u)*11)}#sub{top:calc(7% + var(--u)*14.2);font-size:calc(var(--u)*4.6)}
+#pips{top:calc(7% + var(--u)*15.5);display:flex;justify-content:center;gap:calc(var(--u)*2)}
+#pips i{width:calc(var(--u)*5);height:calc(var(--u)*2.6);border-bottom:calc(var(--u)*.8) solid #fff;border-radius:0 0 50% 50%}#pips i.off{opacity:.3;height:calc(var(--u)*1.4);border-radius:0}
+#big{bottom:24%;font-size:calc(var(--u)*17);color:#ffe45c}#low{bottom:18%;font-size:calc(var(--u)*5.7)}#low2{bottom:12%;font-size:calc(var(--u)*5.4);color:#ffe45c}#low3{bottom:5%;font-size:calc(var(--u)*4.8)}
+#title{top:9%;font-size:calc(var(--u)*15);letter-spacing:-.03em}
+#ui.s-title{--mh:226px}#ui.s-title #low{bottom:calc(var(--mh) + var(--u)*14.5)}#ui.s-title #low2{bottom:calc(var(--mh) + var(--u)*7.3)}#ui.s-title #low3{bottom:var(--mh)}#ui.s-ready #low,#ui.s-up #low{bottom:17%;color:#ffe45c;font-size:calc(var(--u)*6.4)}#ui.s-ready #low3{bottom:8%}
+#ui.s-end #low{bottom:auto;top:calc(7% + var(--u)*22);font-size:calc(var(--u)*4.6);color:#ffe45c}#ui.s-end #low2{bottom:auto;top:calc(7% + var(--u)*28.5);font-size:calc(var(--u)*4);color:#fff}#ui.s-lost #low{bottom:auto;top:calc(7% + var(--u)*21);font-size:calc(var(--u)*4.2)}
+@media(max-height:760px) and (max-aspect-ratio:1/1){#ui.s-title #low{bottom:auto;top:30.5%}#ui.s-title #low2{bottom:auto;top:36.5%}#ui.s-title #low3{bottom:auto;top:24%}}
+@media(min-aspect-ratio:1/1){#ui.s-title{--mh:184px}}
+#ui #odds{position:fixed;left:50%;right:auto;width:max-content;transform:translateX(-50%);white-space:nowrap;top:calc(7% + var(--u)*21.8);text-align:center;font-family:Dela,sans-serif;font-size:calc(var(--u)*4.2);line-height:1.25;color:#fff;text-shadow:0 2px 10px #0008,0 0 3px #0009;pointer-events:none}#odds b{display:block;font-weight:400;font-size:calc(var(--u)*15);line-height:1}#odds em{font-style:normal;font-size:.5em}#odds span{display:block}
+#odds.low,#odds.mid,#odds.hot{background:#0a0d20a6;border-radius:calc(var(--u)*4);padding:calc(var(--u)*1.2) calc(var(--u)*5) calc(var(--u)*1.6)}#odds.low b{color:#a8ffc4}#odds.mid b{color:#ffe45c}#odds.hot b{color:#ff7a5c}#ui #odds.real,#ui #odds.dream{font-size:calc(var(--u)*9);top:auto;bottom:47%}#ui #odds.real{color:#ff7a5c}#ui #odds.dream{color:#a8f0ff}
+#ui.judge.s-fall #gauge{opacity:0}#ui #gauge{position:fixed;left:auto;right:max(12px,calc(50% - 43vh));top:30%;height:42%;width:calc(var(--u)*2.6);border-radius:99px;background:#0a0d20a6;box-shadow:0 0 0 2px #fff8;opacity:0}#ui.s-fall #gauge{opacity:1}#gauge i{position:absolute;left:0;right:0;opacity:.5}#gauge i.on{opacity:1;box-shadow:0 0 14px #fff}#gauge i span{position:absolute;right:calc(100% + var(--u)*1.6);top:50%;transform:translateY(-50%);font:400 calc(var(--u)*3.4)/1 Dela,sans-serif;font-style:normal;color:#fff;white-space:nowrap}#gauge i.on span{color:#ffe45c;transform:translateY(-50%) scale(1.35);transform-origin:right}#gauge b{position:absolute;left:50%;width:calc(var(--u)*5);height:calc(var(--u)*5);margin:calc(var(--u)*-2.5);border-radius:50%;background:#fff;border:calc(var(--u)*1) solid #ff5a3c}#gauge u{position:absolute;left:-60%;right:-60%;bottom:-4px;height:5px;border-radius:9px;background:#ff5a3c}#gauge u:after{content:'床';position:absolute;top:8px;left:50%;transform:translateX(-50%);font:400 calc(var(--u)*3.4)/1 Dela,sans-serif}#ui.s-fall #low{bottom:9%;color:#fff}#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}#party{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}#cut.long.go{animation-duration:2s}#frame{position:fixed;inset:0;pointer-events:none;opacity:0;transition:opacity .15s;--w:min(1.9vw,1.2vh);--g:linear-gradient(#fff,#fff)}#frame:before,#frame:after{content:'';position:absolute;inset:0;padding:var(--w);background:var(--g);background-size:300% 300%;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}#frame:after{--k:calc(var(--w)*7);-webkit-mask:linear-gradient(90deg,#000,#0000 var(--k),#0000 calc(100% - var(--k)),#000),linear-gradient(#000,#0000 var(--k),#0000 calc(100% - var(--k)),#000);-webkit-mask-composite:source-over;mask:linear-gradient(90deg,#000,#0000 var(--k),#0000 calc(100% - var(--k)),#000),linear-gradient(#000,#0000 var(--k),#0000 calc(100% - var(--k)),#000);mask-composite:add;opacity:.7}
+#frame.r1,#frame.r2,#frame.r3,#frame.r4,#frame.r5{opacity:1}#frame.r1{--g:linear-gradient(135deg,#8fd0ff,#1f6dff,#8fd0ff)}#frame.r2{--g:linear-gradient(135deg,#b2ffcf,#12b45a,#b2ffcf)}#frame.r3{--g:linear-gradient(135deg,#ff9a8a,#f3081f,#ffd0a0,#f3081f)}#frame.r4{--g:linear-gradient(135deg,#fff6c0,#f0a81c,#fffbe0,#c97a08,#fff6c0)}#frame.r5{--g:linear-gradient(135deg,#ff4f6a,#ff9d2e,#ffe14a,#4fe08a,#4fb4ff,#b57bff,#ff4f6a,#ff9d2e,#ffe14a,#4fe08a,#4fb4ff,#b57bff,#ff4f6a)}#frame.r3:before,#frame.r4:before,#frame.r5:before,#frame.r3:after,#frame.r4:after,#frame.r5:after{animation:fr 1.1s linear infinite alternate}#frame.thin{--w:min(1vw,.6vh);opacity:.85}#frame.calm:before,#frame.calm:after{animation:none}@keyframes fr{from{background-position:0 0}to{background-position:100% 100%}}
+#odds.rare{box-shadow:0 0 0 calc(var(--u)*.7) #ffce4a,0 0 calc(var(--u)*6) #ffb020}#odds.rare b{background:linear-gradient(90deg,#ff5a7a,#ffb13d,#ffe45c,#6cf09a,#5fb8ff,#c08bff,#ff5a7a) 0 0/200% 100%;-webkit-background-clip:text;background-clip:text;color:#0000;text-shadow:none;animation:hue 1.6s linear infinite}#rays,#dim,#off{position:fixed;inset:0;pointer-events:none;opacity:0}#rays{inset:-60%;background:repeating-conic-gradient(var(--c1,#ffe45c) 0 9deg,#0000 9deg 18deg);-webkit-mask:radial-gradient(circle,#0000 0,#0000 9%,#000c 17%,#0000 62%);mask:radial-gradient(circle,#0000 0,#0000 9%,#000c 17%,#0000 62%)}
+#rays.go{animation:ray .95s ease-out}#rays.rain{background:repeating-conic-gradient(#ff5a7a 0 9deg,#0000 9deg 18deg,#ffe45c 18deg 27deg,#0000 27deg 36deg,#6cf09a 36deg 45deg,#0000 45deg 54deg,#5fb8ff 54deg 63deg,#0000 63deg 72deg)}@keyframes ray{0%{opacity:0;transform:scale(.3)}15%{opacity:.85}100%{opacity:0;transform:scale(1.15) rotate(24deg)}}
+#dim{background:radial-gradient(circle at 50% 46%,#0000 16%,#05030fd0 62%);transition:opacity .12s}
+#cut{position:fixed;left:0;right:0;top:62%;text-align:center;pointer-events:none;font:400 min(11.5vw,8vh)/1.1 Dela,sans-serif;color:#ffe45c;-webkit-text-stroke:.09em #3a1206;paint-order:stroke fill;opacity:0;white-space:nowrap}#cut small{display:block;font-size:.36em;color:#fff}#cut.go{animation:cut 1.25s cubic-bezier(.2,1.6,.4,1)}@keyframes cut{0%{opacity:0;transform:scale(2.6)}16%{opacity:1;transform:scale(1)}78%{opacity:1;transform:scale(1.04)}100%{opacity:0;transform:scale(1.1)}}
+#ui.ep>*{opacity:0!important}
+#dim.hot{background:radial-gradient(ellipse at 50% 45%,#30000000 20%,#5a0800b0 75%,#2a0000e0)!important}
+#tap{position:fixed;left:50%;bottom:3%;transform:translateX(-50%);display:grid;justify-items:center;align-content:center;width:min(46vw,23vh);aspect-ratio:1;border-radius:50%;pointer-events:none;text-align:center;font-family:Dela,sans-serif;color:#fff;background:#0a0d20c8;box-shadow:0 6px 24px #000a}#tap[hidden]{display:none}
+#tap i{position:absolute;inset:0;border-radius:50%;background:conic-gradient(#ffe45c calc(var(--k,1)*360deg),#ffffff30 0);-webkit-mask:radial-gradient(closest-side,#0000 88%,#000 89%);mask:radial-gradient(closest-side,#0000 88%,#000 89%)}#tap:after{content:'';position:absolute;inset:0;border-radius:50%;border:3px solid #ffe45c;animation:tapr 1s ease-out infinite}
+#tap b{font-weight:400;font-size:min(7.6vw,3.8vh);line-height:1.1;color:#ffe45c;animation:tapb .5s ease-in-out infinite alternate}#tap small{font-size:min(2.9vw,1.6vh);line-height:1.4;margin-top:.5em}@keyframes tapr{to{transform:scale(1.35);opacity:0}}@keyframes tapb{to{transform:scale(1.1)}}
+#off{background:#000}#off.go{opacity:1}#off i{position:absolute;left:0;right:0;top:50%;height:4px;margin-top:-2px;background:#fff;transform:scaleX(0)}#off.go i{animation:off .2s ease-in}@keyframes off{0%{transform:scaleX(1) scaleY(60)}45%{transform:scaleX(1) scaleY(1)}100%{transform:scaleX(0)}}
+.rain-t,#ui.h4 #depth,#ui.h5 #depth{background:linear-gradient(90deg,#ff5a7a,#ffb13d,#ffe45c,#6cf09a,#5fb8ff,#c08bff,#ff5a7a) 0 0/200% 100%;-webkit-background-clip:text;background-clip:text;color:#0000;-webkit-text-stroke:0;text-shadow:none;filter:drop-shadow(0 2px 3px #0009);animation:hue 1.6s linear infinite}@keyframes hue{to{background-position:-200% 0}}#ui.h2 #depth,#ui.h3 #depth{color:#ffe45c}
+@media(prefers-reduced-motion:reduce){#tap:after,#tap b{animation:none}#odds.rare b,#frame:before,#frame:after,#rays.go,.rain-t,#ui.h4 #depth,#ui.h5 #depth{animation:none}}
+#odds em.flip{display:inline-block;transform:scaleX(-1)}#ui.judge #odds>:not(b){opacity:0}#ui.judge #odds b{transform:scale(1.15);transition:transform .3s}
+#menu,#end,#book{font-family:"Hiragino Maru Gothic ProN","Yu Gothic UI",Meiryo,sans-serif;font-weight:700}[hidden]{display:none!important}
+#menu{position:fixed;left:0;right:0;bottom:0;padding:0 10px calc(10px + env(safe-area-inset-bottom));text-align:center}
+#end{position:fixed;inset:0;overflow-y:auto;-webkit-overflow-scrolling:touch;text-align:center;padding:62vh 14px calc(24px + env(safe-area-inset-bottom));padding-top:62dvh;background:linear-gradient(#0000 0,#0000 56%,#0a0d20a0 82%)}
+#end>*{max-width:480px;margin-left:auto;margin-right:auto}
+.links,.row{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:9px}
+.links a,.links button,.row button{font:inherit;font-size:12.5px;line-height:1.3;color:#fff;background:#0b0f2cd9;border:1.5px solid #fff5;border-radius:99px;padding:9px 14px;text-decoration:none;cursor:pointer;white-space:nowrap}
+.row button{font-size:14.5px;padding:12px 18px}#again{font:400 21px/1 Dela,sans-serif;color:#2a1a04;background:#ffe45c;border:0;border-radius:99px;padding:19px 44px;cursor:pointer;box-shadow:0 5px 0 #a8791a,0 10px 24px #0007}#again:active{transform:translateY(3px);box-shadow:0 2px 0 #a8791a}
+button:focus-visible,a:focus-visible{outline:3px solid #ffe45c;outline-offset:2px}
+#nidone{display:block;margin:14px auto 0;font:400 17px/1.2 Dela,sans-serif;color:#fff;background:#d9483f;border:2px solid #ffc9a0;border-radius:18px;padding:11px 24px;cursor:pointer}#nidone small{display:block;font:700 12px/1.4 "Hiragino Maru Gothic ProN","Yu Gothic UI",Meiryo,sans-serif;margin-top:3px}
+#wear{position:fixed;left:0;right:0;bottom:0;padding:12px 10px calc(16px + env(safe-area-inset-bottom));text-align:center;background:linear-gradient(#0a0d2000,#0a0d20e0 30%);font-family:"Hiragino Maru Gothic ProN","Yu Gothic UI",Meiryo,sans-serif;font-weight:700}#wearMsg{min-height:1.5em;font-size:13px;text-shadow:0 1px 4px #000}#wear .row{max-width:520px;margin:6px auto 12px}#wear .row button{padding:10px 14px;font-size:13.5px}#wear .row .on{background:#ffe45c;color:#2a1a04;border-color:#ffe45c}#wear .row .m::after{content:"★";color:#ffb84d;margin-left:4px}#wear .row .m.on::after{color:#b3560c}
+#wearX{font:400 17px/1 Dela,sans-serif;color:#2a1a04;background:#ffe45c;border:0;border-radius:99px;padding:15px 34px;cursor:pointer}#wearX:disabled{opacity:.4}#ui.wearing>*{visibility:hidden}
+#card{display:block;width:min(78vw,340px);border-radius:14px;margin-top:20px;box-shadow:0 10px 30px #0008}#msg,#fresh{font-size:13px;min-height:1.4em;margin-top:8px;text-shadow:0 1px 4px #000}
+#book{position:fixed;inset:0;background:#111737f7;overflow-y:auto;padding:18px 16px 40px;z-index:5}#bookIn{max-width:560px;margin:auto}#book h2{font:400 26px Dela,sans-serif;margin:4px 0 0;text-align:center}#book h3{font-size:16px;margin:22px 0 10px}
+#bookX,#showX{z-index:1}#bookX{position:fixed;right:10px;top:10px;width:46px;height:46px;border-radius:50%;border:1px solid #fff6;background:#0b0f2c;color:#fff;font-size:20px;cursor:pointer}
+#show{position:fixed;inset:0;background:#111737f7;overflow-y:auto;padding:18px 16px 40px;z-index:5;font-family:"Hiragino Maru Gothic ProN","Yu Gothic UI",Meiryo,sans-serif;font-weight:700}#showIn{max-width:560px;margin:auto}#show h2{font:400 26px Dela,sans-serif;margin:4px 0 6px;text-align:center}#show h3{font-size:15px;margin:18px 0 8px}#show p{margin:0;min-height:1.6em;font-size:13px;text-align:center;color:#ffd9a0}#show .row{justify-content:flex-start;margin:0}#show .row button{padding:11px 15px;font-size:14px;background:#232b5c}#show .pick button.on{background:#ffe45c;color:#2a1a04;border-color:#ffe45c}#show .m{color:#b9c0ea}#show .m::after{content:"★";color:#ffb84d;margin-left:4px}#showX{position:fixed;right:10px;top:10px;width:46px;height:46px;border-radius:50%;border:1px solid #fff6;background:#0b0f2c;color:#fff;font-size:20px;cursor:pointer}
+#ui #goal{top:max(1.6%,env(safe-area-inset-top));font-size:calc(var(--u)*4.4);opacity:0}#ui #goal.on{opacity:1}#goal span{display:block;line-height:1.35}#goal i{display:block;width:calc(var(--u)*50);max-width:62vw;height:calc(var(--u)*1.5);margin:calc(var(--u)*.4) auto 0;border-radius:9px;background:#0a0d20a6;box-shadow:0 0 0 1.5px #fff8;overflow:hidden}#goal b{display:block;height:100%;width:100%;background:#8fe0ff;transform:scaleX(0);transform-origin:left}#goal.ok span{color:#ffe45c}#goal.ok b{background:#ffe45c}#goal.no i{visibility:hidden}#ui.judge #goal{opacity:0}
+#pips i.pl{width:calc(var(--u)*6.4);height:calc(var(--u)*4);border:0;border-radius:calc(var(--u)*1.4);background:#fff;box-shadow:0 2px 6px #0007}#pips i.pl.off{height:calc(var(--u)*4);background:none;box-shadow:inset 0 0 0 2px #fff;opacity:.45}
+#bFree{display:block;position:relative;width:min(100%,400px);margin:0 auto 11px;padding:10px 14px 10px 66px;text-align:left;color:#fff;border:2px solid #c9a4ff;border-radius:18px;background:radial-gradient(circle at 34px 50%,#fff3c4 0 15px,#0000 16px),linear-gradient(100deg,#24104e,#5a2aa0);cursor:pointer;font:700 12px/1.45 "Hiragino Maru Gothic ProN","Yu Gothic UI",Meiryo,sans-serif;box-shadow:0 4px 0 #1a0a3a}#bFree b{display:block;font:400 19px/1.3 Dela,sans-serif}#bFree i{position:absolute;right:12px;top:-10px;font:400 11px/1 Dela,sans-serif;background:#c9a4ff;color:#24104e;border-radius:99px;padding:5px 10px}#bFree.lock{background:radial-gradient(circle at 34px 50%,#8d86a8 0 15px,#0000 16px),linear-gradient(100deg,#1c1732,#38305c);border-color:#8d7cb8}
+#gate{position:fixed;inset:0;z-index:5;display:grid;place-items:center;padding:16px;background:#0a0620e0;font-family:"Hiragino Maru Gothic ProN","Yu Gothic UI",Meiryo,sans-serif;font-weight:700;overflow-y:auto}#gateIn{width:min(100%,400px);padding:22px 20px;border-radius:20px;border:2px solid #c9a4ff;background:linear-gradient(#2c1460,#1a0c3c);text-align:center;font-size:14px;line-height:1.7}#gateIn h2{font:400 25px/1.3 Dela,sans-serif;margin:0 0 8px}#gateIn p{margin:0 0 14px}#gateIn div{display:flex;justify-content:space-between;margin-top:8px}#gateIn s{display:block;height:12px;border-radius:9px;background:#0008;overflow:hidden}#gateIn s:after{content:'';display:block;height:100%;width:var(--v);background:#ffe45c}#gateIn small{display:block;font-size:12px;line-height:1.6;color:#d8c8ff;margin:14px 0}#gateIn button{font:400 17px/1 Dela,sans-serif;color:#24104e;background:#ffe45c;border:0;border-radius:99px;padding:14px 34px;cursor:pointer}
+.note0{flex-basis:100%;margin:6px 0 0;font:500 11px/1.6 "Hiragino Maru Gothic ProN","Yu Gothic UI",Meiryo,sans-serif;color:#cfd6ff;text-align:center}
+#ui.free1 #title{font-size:calc(var(--u)*12.4)}#ui.free1 #sub{top:calc(9% + var(--u)*17)}#ui.free1 #low{bottom:24%;font-size:calc(var(--u)*5.6)}#end.win,#end.fin{padding-top:20.5vh;padding-top:20.5dvh}#ui.s-ending #big{font-size:calc(var(--u)*13)}#goal.no span{font-size:.88em}#score{display:none}.win #score,.fin #score{display:block;position:relative;max-width:340px;margin:0 auto max(14px,calc(41.5vh - 134px));padding:12px 16px;border-radius:16px;background:#0a0d20d9;text-align:left;font-size:14px}
+#score p{display:flex;justify-content:space-between;margin:0;line-height:1.75;width:calc(100% - 96px)}#score p.sum{font:400 19px/1.5 Dela,sans-serif;color:#ffe45c;border-top:1.5px solid #fff4;margin-top:4px;padding-top:4px}#score u{position:absolute;right:12px;top:50%;width:78px;margin-top:-46px;text-align:center;text-decoration:none;font:400 74px/92px Dela,sans-serif;color:#ffe45c;text-shadow:0 4px 0 #a8791a}#score u.S{color:#ff7a5c;text-shadow:0 4px 0 #ffe45c}#score u.C{color:#cfd6ff;text-shadow:0 4px 0 #5a6496}
+#score.go p{animation:rowin .3s both}#score.go p:nth-of-type(2){animation-delay:.22s}#score.go p:nth-of-type(3){animation-delay:.44s}#score.go p:nth-of-type(n+4){animation-delay:.7s}#score.go u{animation:stamp .32s .95s cubic-bezier(.3,1.5,.5,1) both}@keyframes rowin{from{opacity:0;transform:translateX(-18px)}}@keyframes stamp{from{opacity:0;transform:scale(2.6)}}
+.fin #score{margin-bottom:max(14px,calc(41.5vh - 182px))}.fin #score p{line-height:1.6}#score p em{font-style:normal;display:inline-block;width:1.6em;text-align:right;color:#ffe45c}
+#roll{position:fixed;left:0;right:0;bottom:0;height:46%;overflow:hidden;pointer-events:none;text-align:center;-webkit-mask:linear-gradient(#0000,#000 18%,#000 88%,#0000);mask:linear-gradient(#0000,#000 18%,#000 88%,#0000);text-shadow:0 2px 8px #000c,0 0 3px #000a}#rollIn{position:absolute;left:0;right:0;top:100%}#roll h4{font:400 17px/1.4 Dela,sans-serif;color:#ffe45c;margin:46px 0 14px}#roll p{font:400 22px/1.4 Dela,sans-serif;margin:0 0 15px}#roll p.big{font-size:40px;margin-top:60px}
+@media(min-aspect-ratio:1/1){#roll{left:50%;right:13%;height:100%}}@media(prefers-reduced-motion:reduce){#score.go *{animation:none!important}}
+#shop{position:fixed;left:0;right:0;bottom:0;padding:34px 10px calc(12px + env(safe-area-inset-bottom));text-align:center;background:linear-gradient(#0a0d2000,#0a0d20e6 22%);font-family:"Hiragino Maru Gothic ProN","Yu Gothic UI",Meiryo,sans-serif;font-weight:700}#shop p{margin:0 0 6px;font:400 17px/1.3 Dela,sans-serif;color:#ffe45c}#shop p b{font-weight:400;font-size:24px}#shopIn{display:grid;grid-template-columns:1fr 1fr;gap:7px;max-width:480px;margin:0 auto 10px}
+#shopIn button{position:relative;font:inherit;text-align:left;color:#fff;background:#2b3470;border:2px solid #ffe45c;border-radius:13px;padding:7px 10px;cursor:pointer;min-height:56px;line-height:1.35}#shopIn button.no{border-color:#fff3;background:#1a2048;color:#aab2dc}#shopIn span{display:block;font:400 14px/1.3 Dela,sans-serif;white-space:nowrap}#shopIn small{display:block;font-size:11.5px;white-space:nowrap}#shopIn em{position:absolute;right:9px;top:7px;font:400 14px/1.3 Dela,sans-serif;color:#ffe45c}#shopIn .no em{color:#aab2dc}#shopIn button.hit{animation:buy .3s}@keyframes buy{0%{transform:scale(.94);background:#ffe45c}60%{transform:scale(1.05)}}
+#sleep{font:400 20px/1 Dela,sans-serif;color:#2a1a04;background:#ffe45c;border:0;border-radius:99px;padding:17px 48px;cursor:pointer;box-shadow:0 5px 0 #a8791a;touch-action:none}@media(min-width:700px){#shopIn{grid-template-columns:repeat(3,1fr);max-width:640px}}@media(prefers-reduced-motion:reduce){#shopIn button.hit{animation:none}}
+.dreams{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.dreams div{border-radius:12px;overflow:hidden;background:#232b5c;text-align:center}.dreams img{display:block;width:100%;aspect-ratio:1;object-fit:cover}.dreams span{display:block;font-size:12.5px;padding:8px 2px;white-space:nowrap}.dreams .no{display:grid;place-items:center;aspect-ratio:1/1.2;opacity:.5}
+.says{display:flex;flex-wrap:wrap;gap:8px}.says span{background:#fff;color:#1b2146;border-radius:14px;padding:8px 13px;font-size:14px}.says .no{background:#232b5c;color:#98a2d8}
+#white{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none}
+.lid{position:fixed;left:-10%;right:-10%;height:62%;background:#07050f;pointer-events:none}#lt{top:0;border-radius:0 0 50% 50%/0 0 18% 18%;transform:translateY(-101%)}#lb{bottom:0;border-radius:50% 50% 0 0/18% 18% 0 0;transform:translateY(101%)}
+#mute{position:fixed;right:10px;top:calc(10px + env(safe-area-inset-top));width:46px;height:46px;border-radius:50%;border:1px solid #fff6;background:#0006;color:#fff;font:700 11px "Yu Gothic UI",sans-serif;padding:0;white-space:nowrap;cursor:pointer}
+</style></head><body>
+<!-- 遊び方とコツここから（tools/howto/add.py が入れる） -->
+<style>
+#gh-howto,#gh-howto *{all:revert;box-sizing:border-box;}
+#gh-howto{--p:#fffaf2;--t:#3a332c;--a:#b9520c;--l:#ecd9c3;position:fixed;inset:0;margin:auto;width:min(92vw,520px);max-width:none;height:fit-content;max-height:86vh;max-height:86dvh;padding:0;border:0;border-radius:18px;background:var(--p);color:var(--t);overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;-webkit-overflow-scrolling:touch;box-shadow:0 12px 50px rgba(0,0,0,.45);font:400 15px/1.75 "Hiragino Sans","Yu Gothic UI","Noto Sans JP",Meiryo,sans-serif;letter-spacing:0;text-align:left;text-shadow:none;writing-mode:horizontal-tb;cursor:auto;user-select:text;-webkit-user-select:text;}
+#gh-howto.dark{--p:#1d1a18;--t:#e8e0d4;--a:#e2a765;--l:#453c33;}
+#gh-howto::backdrop{background:rgba(0,0,0,.6);}
+#gh-howto .hd{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 10px 10px 20px;background:var(--p);border-bottom:1px solid var(--l);}
+#gh-howto h2{margin:0;font-size:18px;line-height:1.4;font-weight:800;}
+#gh-howto .bd{padding:14px 20px 20px;}
+#gh-howto h3{margin:18px 0 6px;font-size:16px;line-height:1.4;font-weight:800;color:var(--a);}
+#gh-howto p{margin:0;}
+#gh-howto ol,#gh-howto ul{margin:0;padding-left:1.5em;}
+#gh-howto li{margin:0 0 7px;}
+#gh-howto li::marker{color:var(--a);font-weight:800;}
+#gh-howto a{color:var(--a);font-weight:700;}
+#gh-howto .more{margin-top:14px;}
+#gh-howto button{font:800 15px/1 "Hiragino Sans","Yu Gothic UI","Noto Sans JP",Meiryo,sans-serif;color:var(--t);cursor:pointer;touch-action:manipulation;}
+#gh-howto .x{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:none;font-size:22px;}
+#gh-howto .ok{display:block;width:100%;height:48px;margin-top:18px;border:2px solid var(--a);border-radius:999px;background:none;color:var(--a);}
+#gh-howto button:focus-visible,#gh-howto a:focus-visible{outline:3px solid var(--a);outline-offset:2px;}
+#gh-howto:focus{outline:none;}
+a.gh-howto-open{cursor:pointer;white-space:nowrap;}
+</style>
+<dialog id="gh-howto" tabindex="-1" aria-labelledby="gh-howto-h">
+<div class="hd"><h2 id="gh-howto-h">遊び方とコツ</h2><button type="button" class="x" aria-label="とじる">✕</button></div>
+<div class="bd">
+<p>眠ると本当に空から落ちていく、夢の中のスカイダイビングです。次の床をぬける確率を見て、起きるか落ち続けるかを決め、7夜の目標の深さをめざします。</p>
+<h3>遊び方</h3>
+<ol>
+  <li>画面を押しているあいだ、眠って空を落ちます。はなすと起きて、その回の深さが決まります。パソコンは、マウスの長押しかスペースキーです。</li>
+  <li>落ちている間、次の床の「ぬける確率」が画面に出ます。70%なら、10回に7回はすりぬけます。</li>
+  <li>ぬけると、次の空へ落ちます。ぬけるたびに深さの倍率が上がり、何枚でも続けられます。</li>
+  <li>ぬけられずにぶつかると、朝までぐっすり眠ってしまい、その晩にためた深さが全部なくなります。</li>
+  <li>床についた時、銀や色つきのふだが出たら、指やマウスでこすります。○が3つならぬけます。</li>
+  <li>寝落ちは一晩に3回です。合計が今夜の目標に届くと、その場で朝になってクリアです。届かなければ、同じ夜をやり直します。</li>
+  <li>夜は全部で7つあり、目標は1,500mから12,000mまで上がります。全部クリアするとエンディングです。</li>
+  <li>7夜とは別に、もう1つのモード「朝が来ない夜」があります。7夜をクリアした人の数と応援の合計が、どちらも目標にとどくと全員に開きます。</li>
+  <li>「朝が来ない夜」は、終わりのないエンドレスです。床をぬけるたびにお金が貯まり、寝る前に力を買って強くなります。</li>
+  <li>エンドレスは、まくら5つで始まります。ぶつかるか、1枚もぬけずに起きると1つ減り、なくなると終わりです。</li>
+  <li>押したまま指やマウスを動かすと、場所を動かせます。スペースキーの時は矢印キーです。ひつじにさわると、深さが60m増えます。</li>
+</ol>
+<h3>コツ</h3>
+<ul>
+  <li>確率が低い床ほど、ぬけた時の倍率は大きくなります。90%なら1.3倍、50%なら2.3倍、10%なら11.5倍です。</li>
+  <li>床の近くで起きると、さらに倍率がつきます。50m以内で1.2倍、24m以内で1.5倍、12m以内で2倍、5m以内で3倍です。ぬけられる床でも同じです。</li>
+  <li>ぶつかるとなくなるのは、その晩の合計です。まだ深さをためていない1回目が、いちばん賭けやすい時です。</li>
+  <li>画面の上に、いま起きたら目標まであと何mかが出ます。「起きれば、クリア！」に変わったら、起きるだけでクリアです。</li>
+  <li>スコアは、深さ、残した寝落ちの回数、ぬけた確率の低さで決まります。寝落ちを1回残すごとに500点です。</li>
+  <li>エンドレスのお金は、続けて何枚もぬけるほど多くもらえます。ぶつかると深さはなくなりますが、お金は残ります。</li>
+  <li>エンドレスは、寝るたびに床がかたくなります。1つの力だけでなく、「床がうすくなる」と「まくら」もまぜて買うと長く続きます。</li>
+  <li>高い確率でも、続けると危なくなります。80%の床を3枚ぬけられるのは半分くらいです。</li>
+  <li>倍率は、その回の深さ全体にかかります。深く落ちてから取るほど、のびます。</li>
+  <li>近さの範囲は、落ちる先の色の輪と、右の目盛りで分かります。「床についた！」と出たら、もう起きられません。</li>
+  <li>画面のゆれが苦手な時は、最初の画面の「カメラのゆれ」を「ひかえめ」にできます。</li>
+</ul>
+<button type="button" class="ok">とじる</button>
+</div>
+</dialog>
+<script>
+(function () {
+  var d = document.getElementById('gh-howto');
+  function near(e, s) { return e.target && e.target.closest && e.target.closest(s); }
+  function open() {
+    if (d.open) return;
+    if (d.showModal) d.showModal(); else d.setAttribute('open', '');
+    d.focus(); d.scrollTop = 0;   // ✕ に印が付いたままだと、スペースキーで閉じてしまう
+    if (window.ghTrack) window.ghTrack('howto');
+  }
+  function close() { if (d.close) d.close(); else d.removeAttribute('open'); }
+  ['pointerdown', 'pointermove', 'pointerup', 'mousedown', 'mousemove', 'mouseup', 'touchstart', 'touchmove', 'touchend', 'wheel', 'keydown', 'keyup', 'click'].forEach(function (t) {
+    addEventListener(t, function (e) {
+      var btn = near(e, '.gh-howto-open');
+      if (!d.open && (!btn || /move|wheel/.test(t))) return;
+      e.stopImmediatePropagation();
+      if (!d.open) {
+        if (t === 'click' || (t === 'keydown' && e.key === ' ')) { e.preventDefault(); open(); }
+      } else if (t === 'click') {
+        if (btn) e.preventDefault();
+        else if (e.target === d) { var r = d.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) close(); }
+        else if (near(e, '#gh-howto button')) close();
+      }
+    }, { capture: true, passive: false });
+  });
+})();
+</script>
+<!-- 遊び方とコツここまで -->
+<canvas id="cv"></canvas><div id="rays"></div><div id="dim"></div><canvas id="fx"></canvas><canvas id="party"></canvas><div id="frame"></div><div id="white"></div><div id="cut"></div><div id="tap" hidden><i></i><b id="tapT">タップ</b><small>押したまま<br>つづけて落ちる</small></div><div id="off"><i></i></div><div class="lid" id="lt"></div><div class="lid" id="lb"></div>
+<div id="ui"><div id="title"></div><div id="goal"><span id="goalT"></span><i><b id="goalB"></b></i></div><div id="depth"></div><div id="sub"></div><div id="odds"></div><div id="pips"></div><div id="gauge"></div><div id="big"></div><div id="low"></div><div id="low2"></div><div id="low3">読みこみ中</div></div><button id="mute"></button>
+<div id="menu"><button id="bFree"></button><div class="links" id="setIn" hidden><button id="bCalm"></button><button id="bFirst" hidden>1夜目から</button><button id="bSetX">もどる</button><p class="note0">実在の人物・団体の公式のゲームではありません。<br>睡眠はしっかりとりましょう。</p></div><div class="links" id="links"><button id="bWear">着せかえ</button><button class="bBook">図鑑</button><button id="bShow">演出の劇場</button><a class="gh-howto-open" href="#gh-howto">遊び方とコツ</a><a href="https://gunhana.com/">ほかのゲームも遊ぶ</a><button id="bSet">設定</button></div><div data-gh-member></div></div>
+<div id="end" hidden><div id="score"></div><button id="again">もう一晩</button><button id="nidone" hidden>二度寝する<small></small></button><div id="fresh"></div><div class="row"><button id="bShare">Xでシェア</button><button id="bSave">画像を保存</button><button class="bBook">図鑑</button><button id="bHome">最初の画面へ</button></div><div id="msg"></div><img id="card" alt="結果の画像">
+<div class="links"><a class="gh-howto-open" href="#gh-howto">遊び方とコツ</a><a href="https://gunhana.com/">ほかのゲームも遊ぶ</a><a href="https://x.com/gunhana_games" target="_blank" rel="noopener">作者のX</a></div><div data-gh-support></div><p class="note0">実在の人物・団体の公式のゲームではありません。<br>睡眠はしっかりとりましょう。</p></div>
+<div id="roll" hidden><div id="rollIn"></div></div>
+<div id="shop" hidden><p>お金 <b id="yen"></b></p><div id="shopIn"></div><button id="sleep">押して寝落ち</button></div>
+<div id="gate" hidden><div id="gateIn"></div></div>
+<div id="wear" hidden><div id="wearMsg"></div><div class="row" id="wearIn"></div><button id="wearX">これにする</button></div>
+<div id="show" hidden><button id="showX" aria-label="とじる">✕</button><div id="showIn"></div></div>
+<div id="book" hidden><button id="bookX" aria-label="とじる">✕</button><div id="bookIn"></div></div>
+<script src="scenes.js"></script><script src="core.js"></script><script src="body.js"></script><script src="world.js"></script><script src="pics.js"></script><script src="worlds.js"></script><script src="hori.js"></script><script src="party.js"></script><script src="fx.js"></script><script src="episode2.js"></script><script src="episode.js"></script><script src="cut3.js"></script><script src="extra2.js"></script><script src="extra.js"></script><script src="game.js"></script><script src="sounds.js"></script><script src="pack.js"></script>
+<script>
+(() => { // 部品を、まとめたファイルから取り出して読みこむ（ダブルクリックで開けるように）
+  const im = {}; for (const [k, t] of Object.entries(PACK.js)) im[k] = URL.createObjectURL(new Blob([t], { type: 'text/javascript' }));
+  const m = document.createElement('script'); m.type = 'importmap'; m.textContent = JSON.stringify({ imports: im }); document.head.append(m);
+  const s = document.createElement('script'); s.type = 'module'; s.textContent = "import * as THREE from 'three';import {GLTFLoader} from 'GLTFLoader';import {mergeGeometries} from 'BufferGeometryUtils';startGame(THREE,GLTFLoader,mergeGeometries);"; document.body.append(s);
+})();
+</script><script src="https://gunhana.com/gunhana-support.js" defer></script>
+<!-- アクセス解析ここから -->
+<script>window.GH_RESULT_MANUAL = true;</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-50PH44ZQKQ"></script>
+<script>
+// アクセス解析（Google アナリティクス）。数えるもの：
+//   game_start … 最初に画面を押した   result_view … 結果画面が出た
+//   share … 共有（method: x / native）   more_games … ほかのゲームも遊ぶ   author_x … 作者のX
+(function () {
+  if (location.protocol === 'file:') return;          // ダブルクリックで開いたときは送らない
+  var GAME = 'hori-dive';
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { dataLayer.push(arguments); }
+  gtag('js', new Date());
+  gtag('config', 'G-50PH44ZQKQ');
+  function ev(name, p) { p = p || {}; p.game = GAME; gtag('event', name, p); }
+  window.ghTrack = ev;
+  var isShare = function (u) { return /\/intent\/(post|tweet)/.test(u); };
+
+  var started = false;
+  function start(e) {
+    if (started || (e.target.closest && e.target.closest('a'))) return;
+    started = true; ev('game_start');
+  }
+  addEventListener('pointerdown', start, true);
+  addEventListener('keydown', start, true);
+
+  addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a) return;
+    if (isShare(a.href)) ev('share', { method: 'x' });
+    else if (/^https:\/\/gunhana\.com\/?$/.test(a.href)) ev('more_games');
+    else if (/x\.com\/gunhana_games\/?$/.test(a.href)) ev('author_x');
+  }, true);
+
+  var wo = window.open;
+  window.open = function (u) {
+    if (typeof u === 'string' && isShare(u)) ev('share', { method: 'x' });
+    return wo.apply(window, arguments);
+  };
+  if (navigator.share) {
+    var ns = navigator.share.bind(navigator);
+    navigator.share = function (d) { ev('share', { method: 'native' }); return ns(d); };
+  }
+
+  // 結果画面：「作者のX」のリンクが見えるようになったら1回数える
+  if (!window.GH_RESULT_MANUAL) {
+    var shown = false;
+    setInterval(function () {
+      var v = [].some.call(document.querySelectorAll('a[href^="https://x.com/gunhana_games"]'), function (a) {
+        var r = a.getBoundingClientRect();     // 画面の外に置いて隠している場合も「見えていない」
+        if (!r.width || r.bottom <= 0 || r.top >= innerHeight || r.right <= 0 || r.left >= innerWidth) return false;
+        for (var el = a; el && el.nodeType === 1; el = el.parentElement) {
+          var s = getComputedStyle(el);
+          if (s.visibility === 'hidden' || s.opacity === '0') return false;
+        }
+        return true;
+      });
+      if (v && !shown) ev('result_view');
+      shown = v;
+    }, 1000);
+  }
+})();
+</script>
+<!-- アクセス解析ここまで -->
+</body></html>
