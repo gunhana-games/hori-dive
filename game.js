@@ -143,7 +143,7 @@ window.startGame = async (THREE, GLTFLoader, mergeGeometries) => {
     if (st === 'ready' && free && n === 1) { $('ui').classList.add('free1'); put('depth'); $('pips').innerHTML = ''; put('title', '朝が来ない夜'); put('sub', 'もう1つのモード'); put('low', '床をぬいて、お金で強くなる'); put('low3', '押して寝落ち'); }
     if (st === 'ready' && TU) { put('depth'); $('pips').innerHTML = ''; put('sub', 'れんしゅう'); put('low', '早く起きすぎた！'); put('low3', 'もう一度、押したままにする'); }
     if (st === 'ready' && tuSay) { put('low', tuSay); put('low2', AIM); tuSay = ''; }
-    if ((st === 'up' || st === 'close') && TU) { put('depth'); $('pips').innerHTML = ''; put('sub', 'れんしゅうの点'); put('low'); }
+    if ((st === 'up' || st === 'close') && TU) { put('depth'); $('pips').innerHTML = ''; put('sub', st === 'up' ? 'れんしゅうの点' : 'れんしゅう'); put('low'); }
     if (st === 'jerk') { put('big', res.ring ? 'ジリリリ' : 'ビクッ'); put('low', res.ring ? '目覚ましに起こされた' : '床まで ' + (res.d < 100 ? res.d.toFixed(1) : Math.round(res.d)) + 'm'); if (res.mul > 1) put('low2', num(res.base) + 'm' + [res.dream, res.near, res.sec].filter(k => k > 1).map(k => ' × ' + times(k)).join('')); if (res.ring) put('low2', 'この回は 0m'); if (TU) { put('low', nap.i ? 'ここまでの深さが、点になる' : ''); put('low2'); } }
     if (st === 'lost') { put('depth', 'ぐっすり、8時間。'); put('sub', second ? num(res.lost) + 'm が、夢になった' : 'この回の ' + num(res.lost - total) + 'm が、夢になった'); put('low', free ? 'お金は、なくならない' : '床をぬける確率は ' + (100 - res.odds) + '% だった'); if (main() && total) put('low2', 'ここまでの ' + num(total) + 'm は、残る'); }
     if (st === 'fin') { put('depth', 'ゲームクリア！'); $('depth').style.fontSize = 'calc(var(--u)*9.4)'; $('depth').classList.add('rain-t'); put('sub', P.naps + '回の合計 ' + num(clear1[0].m) + 'm'); } else $('depth').classList.remove('rain-t');
