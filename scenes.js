@@ -63,6 +63,7 @@ const WEAR = [ // top・bot＝上下の色、tp・bp＝[もよう(1よこじま 
   { id: 'normal', name: 'いつもの', top: 0x272b36, bot: 0x34507e },
   { id: 'pajama', name: 'パジャマ', top: 0x86a8e8, tp: [2, 0xffffff], bot: 0x86a8e8, bp: [2, 0xffffff], long: 1, hat: 'cap', shoe: 0xf0e6d8 },
   { id: 'jersey', name: 'ジャージ', top: 0x9c2437, tp: [4, 0xffffff], bot: 0x9c2437, long: 1 },
+  { id: 'happi', name: 'お祝いのはっぴ', gift: '2027-02-28T23:59:59+09:00', top: 0xc2281e, bot: 0x17181c, hat: 'happi', shoe: 0xf4f2ea }, // 応援のお礼。月額メンバーか、お礼の合言葉を入れた人。gift＝もらえる期限（背中「祝」、えり「祝一番」）
   { id: 'suit', name: '寝坊した会社員', lv: 1, top: 0x2b3f6b, bot: 0x2b3f6b, long: 1, suit: 1, shoe: 0x2a1c16 },
   { id: 'sheep', name: 'ひつじ', lv: 1, top: 0xfaf4e6, bot: 0xfaf4e6, long: 1, hat: 'wool', shoe: 0x3a3036 },
   { id: 'space', name: '宇宙服', lv: 1, top: 0xeef1f5, tp: [4, 0xf08a3c], bot: 0xeef1f5, long: 1, hat: 'glass', shoe: 0xc8ced6 },
