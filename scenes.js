@@ -34,7 +34,7 @@ const POWER = {
   life: ['まくら', 60, 1.9, 1, 'のこり', v => v + 'つ', 99],
 };
 // エンドレスの鍵：目標をクリアした人（clear）と、イベントの応援の合計（now、円）が、両方とどいたら全員に開く。clear と now は手で書きかえて公開し直す。open: 1 にすると、すぐ開く
-const GATE = { clear: 0, clearGoal: 1000, now: 0, goal: 123750, open: 0 };
+const GATE = { clear: 0, clearGoal: 1000, now: 0, goal: 124500, open: 0 };
 const RANKS = [[0, 'まばたき'], [2500, 'うたた寝'], [4500, '居眠りの達人'], [8000, '夢のもぐり屋'], [20000, '寝落ちの名人'], [100000, 'ねむりの底を知る人'], [500000, '夢の住人'], [2000000, '朝を忘れた人']];
 const THEMES = ['town', 'futon', 'gyudon', 'sea', 'school', 'farm', 'dash', 'dice', 'games', 'live', 'guitar', 'paint', 'coffee', 'plan'];
 const DREAMS = { town: '眠らない街', futon: '布団の海', gyudon: 'どこまでも牛丼', sea: '南の海', school: '終わらない教室', farm: 'ひつじの牧場', dash: '布団に追われる夜道', dice: '掘りダイスの地下', games: 'ぐんはなゲームズ', live: '7日間の配信部屋', guitar: 'ギターの工房', paint: '油絵のアトリエ', coffee: '真夜中の喫茶店', plan: 'ねむりの設計図' };
