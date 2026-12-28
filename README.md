@@ -11,8 +11,8 @@
 - 演出を1つずつ見る：`演出を見る.html` を開く（公開しない）。並べて撮る：`python tools/fx.py 保存先.png judge|sure|hit|pass|cheer|super|zone|touch|number|upset|hot|ep|ep2`。演出ごとの出やすさ・割合・長さ：`python tools/kinds.py [段] [二度寝なら1]`。虹・復活・プレミアの出やすさ：`python tools/rare.py`。数字と色ごとの本当の割合：`python tools/number.py`。スクラッチをマウス・指で動かす：`python tools/scratch.py 保存先.png pc|phone`。指をはなした後の「タップ」：`python tools/tap.py 保存先.png pc|phone`。はなすのが遅れた時の判定：`python tools/late.py`。復活・見える時間・色ごとの当たる割合：`python tools/revive.py`。音が出るか：`python tools/sound.py`
 - 新しい世界・落ち方・派手さ・違和感・判定を並べて見る：`python tools/hot.py 保存先.png worlds|ways|heat|odd|judge|stop`。落ち方は `FALLS`、違和感は `ODDITY`、派手さの段は `HEAT`（どれも `scenes.js`）
 - `extra.js`・`extra2.js`：月額メンバーの夢の床8種と着せかえ。`episode2.js`：月額メンバーの演出6つ（おやつ3・二度寝3）。演出の劇場は `game.js` の `theatre()`（見ている間は `TH` が立ち、記録は残らない）、確認は `python tools/theatre.py 段 幅 高さ 保存先.png`。文字や服の色は `scenes.js` の後ろ半分
-- **「朝が来ない夜」（エンドレス）の鍵**：`scenes.js` の `GATE`。7夜をクリアした人（解析の `clear_dive` の総ユーザー数）と、イベントの応援の合計（円）を手で書きかえて公開し直すと、画面の数字が進み、両方とどくと全員に開く。`open: 1` ですぐ開く。`index.html` をじかに開いた時はいつでも遊べる。鍵の見た目は `index.html#kagi`
-- 7夜の目標（`NIGHTS`）・ランク（`GRADE`・`GRADE7`）・エンドレス（`ENDLESS`、力と値段は `POWER`）は `scenes.js`、スコアの式は `core.js` の `nightScore`。むずかしさは `python tools/night.py`（目標を並べると試せる）と `python tools/endless.py`、夜→エンディング→エンドレスの通しは `python tools/clear.py 保存先.png 幅 高さ 段 部分(1〜4)`
+- **「朝が来ない夜」（エンドレス）の鍵**：`scenes.js` の `GATE`。目標をクリアした人（解析の `clear_dive` の総ユーザー数）と、イベントの応援の合計（円）を手で書きかえて公開し直すと、画面の数字が進み、両方とどくと全員に開く。`open: 1` ですぐ開く。`index.html` をじかに開いた時はいつでも遊べる。鍵の見た目は `index.html#kagi`
+- 目標の深さ（`GOAL`、寝落ち3回の合計）・エンドレス（`ENDLESS`、力と値段は `POWER`）は `scenes.js`。むずかしさは `python tools/rank.py`（目標を並べると試せる）と `python tools/endless.py`、3回勝負→エンディング→エンドレスの通しは `python tools/clear.py 保存先.png 幅 高さ 段 部分(1〜4)`
 - 二度寝の難しさは `python tools/bot.py 2`、おまけの確認は `tools/member.py 保存先.png 段(0〜2) 幅 高さ`
 - 図鑑の絵は `tools/dreams.py`。通しの確認は `tools/end.py`、起きた瞬間と写真は `tools/wake.py`
 - 「遊び方とコツ」の文章は `../tools/howto/texts/hori-dive.txt`。数字を変えたら直して `python ../tools/howto/add.py hori-dive`

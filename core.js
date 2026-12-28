@@ -39,8 +39,3 @@ function wakeNap(p) { // 起きた時の深さと倍率
   return { d, near: mul, dream: p.mul, sec, odds: p.floor.odds, mul: p.mul * mul * sec, real: p.floor.real, base, score: Math.round(base * p.mul * mul * sec) };
 }
 const priceOf = (k, v) => Math.round(POWER[k][1] * Math.pow(POWER[k][2], v)); // 力の値段（v＝いまの段）
-// 夜のスコア：深さ（目標の何倍か）＋残した寝落ち＋通した薄さ
-function nightScore(total, goal, left, luck) {
-  const depth = Math.round((1000 + 500 * Math.log2(Math.max(1, total / goal))) / 10) * 10, rest = left * 500, thin = Math.round(20 * Math.log2(1 / luck)) * 10;
-  return { depth, rest, thin, all: depth + rest + thin };
-}
