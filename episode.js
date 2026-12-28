@@ -35,5 +35,5 @@ window.makeEpisode = o => {
   return { SAY, has: k => k in V2,
     view(j, cam, T, shake) { const t = j.age, sc = V2[j.k](j, cam, t, T); if (hero.parent !== sc) { sc.add(hero); setProp(''); } cam.position.x += Math.sin(T * 71) * shake; cam.position.y += Math.cos(T * 63) * shake; cam.lookAt(at); cam.updateProjectionMatrix(); return sc; },
     leave() { X.leave(); clocks.forEach(g => g.visible = false); lids.forEach(g => g.visible = false); quilt.position.set(0, 0, 0); H.head.rotation.z = 0; },
-    warm(rd, cam, extra) { const par = hero.parent; for (const k of extra ? KEYS2 : ['clock', 'futon']) { const j = { k, age: 1.2, p: .5, T: SAY[k].len, ok: true }, s = V2[k](j, cam, 1.2, 0); s.add(hero); cam.lookAt(at); rd.render(s, cam); } this.leave(); if (par) par.add(hero); } };
+    KEYS2, prep(k, rd, cam, draw) { const par = hero.parent, j = { k, age: 1.2, p: .5, T: SAY[k].len, ok: true }, s = V2[k](j, cam, 1.2, 0); s.add(hero); cam.lookAt(at); if (draw) rd.render(s, cam); else rd.compile(s, cam); this.leave(); if (par) par.add(hero); } };
 };
