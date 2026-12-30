@@ -5,14 +5,14 @@ function newNap(n, rnd = Math.random, opt = {}) { // n = 1〜3回目（二度寝
 }
 function nextFloor(p) {
   const r = p.rnd, g = Math.max(P.gap[0] + r() * (P.gap[1] - P.gap[0]), p.v * P.look) + (p.i ? 0 : P.first);
-  const L = P.odds.filter(o => !p.free || p.i || o[0] <= ENDLESS.first);
+  const L = (p.free ? ENDLESS : P).odds.filter(o => !p.free || p.i || o[0] <= ENDLESS.first);
   let q = r() * L.reduce((a, o) => a + o[1], 0), odds = L[0][0]; for (const [c, w] of L) { odds = c; if ((q -= w) < 0) break; }
   const base = p.free ? 100 - (100 - odds) * Math.exp(-ENDLESS.hard * (p.n - 1) ** 2) * Math.pow(1 - ENDLESS.deep, p.i) : odds; // エンドレスは、寝るたびに床がかたくなり、力でうすくなる。画面の数字も、この確率そのまま
   if (p.free) odds = Math.max(1, Math.min(98, Math.round(base - (p.pw.thin || 0) * POWER.thin[3])));
   if (p.n === 1 && p.i === 0) odds = 0; // いちばん最初の床は 0%（ぬけられることを知ってもらう）
   const real = r() * 100 < odds;
   let t; do t = p.pool[Math.floor(r() * p.pool.length)]; while (t === p.last); p.last = t;
-  p.floor = { z: p.z + g, real, odds, pay: p.free ? Math.round((P.pay / (1 - odds / 100) - 1 + .1) * (1 + (p.pw.bai || 0) * POWER.bai[3]) * 10) / 10 : Math.round(P.pay / (1 - odds / 100) * 10) / 10, yen: Math.round(ENDLESS.yen / (1 - Math.min(90, base) / 100) * Math.pow(ENDLESS.rich, p.n - 1) * (1 + p.i * ENDLESS.streak) * (1 + (p.pw.coin || 0) * POWER.coin[3])), theme: t, seed: Math.floor(r() * 1e6), odd: '' };
+  p.floor = { z: p.z + g, real, odds, pay: p.free ? Math.round((P.pay / (1 - odds / 100) - 1 + .1) * (1 + (p.pw.bai || 0) * POWER.bai[3]) * 10) / 10 : odds === P.hole[0] ? P.hole[1] : Math.round(P.pay / (1 - odds / 100) * 10) / 10, yen: Math.round(ENDLESS.yen / (1 - Math.min(90, base) / 100) * Math.pow(ENDLESS.rich, p.n - 1) * (1 + p.i * ENDLESS.streak) * (1 + (p.pw.coin || 0) * POWER.coin[3])), theme: t, seed: Math.floor(r() * 1e6), odd: '' };
   if (!real && odds >= P.oddMin && r() < P.odd) { const K = Object.keys(ODDITY); p.floor.odd = K[Math.floor(r() * K.length)]; }
 }
 function stepNap(p, dt) {

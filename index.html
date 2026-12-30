@@ -16,7 +16,7 @@
 <link rel="icon" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
 <style>
-@font-face{font-family:Dela;src:url(assets/font.woff2?v=20261230a) format('woff2');font-display:block}
+@font-face{font-family:Dela;src:url(assets/font.woff2?v=20261230b) format('woff2');font-display:block}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:#0b1024;overflow:hidden;color:#fff;font-family:Dela,"Yu Gothic UI",sans-serif;user-select:none;-webkit-user-select:none}
 canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:pointer}
@@ -214,7 +214,7 @@ a.gh-howto-open{cursor:pointer;white-space:nowrap;}
 <h3>コツ</h3>
 <ul class="tp">
 <li class="has"><span class="pic"><img src="howto/t1.webp" alt="高い確率でも、続けると危ない" width="320" height="320" loading="lazy" decoding="async"></span><div><b>高い確率でも、続けると危ない</b><p>80%の床を3枚ぬけられるのは、半分くらいです。倍率がたまったら、起きることも考えます。</p></div></li>
-<li class="has"><span class="pic"><img src="howto/t2.webp" alt="確率が低い床ほど、倍率は大きい" width="320" height="320" loading="lazy" decoding="async"></span><div><b>確率が低い床ほど、倍率は大きい</b><p>90%の床は1.3倍、10%の床は11.5倍です。最後の回で足りない時は、そこに賭ける手もあります。</p></div></li>
+<li class="has"><span class="pic"><img src="howto/t2.webp" alt="確率が低い床ほど、倍率は大きい" width="320" height="320" loading="lazy" decoding="async"></span><div><b>確率が低い床ほど、倍率は大きい</b><p>90%の床は1.3倍、10%の床は11.5倍です。ごくまれに出る1%の「大穴」は、ぬけると100倍です。最後の回で足りない時は、そこに賭ける手もあります。</p></div></li>
 <li class="has"><span class="pic"><img src="howto/t3.webp" alt="「起きれば、クリア！」を見のがさない" width="320" height="320" loading="lazy" decoding="async"></span><div><b>「起きれば、クリア！」を見のがさない</b><p>画面の上に、いま起きたら届くかが出ます。この字が出たら、はなすだけで目標に届きます。</p></div></li>
 <li class="no"><div><b>毎回すぐに起きるだけでは、届かない</b><p>どこかで床をぬく賭けがいります。1回目で深さをためておくと、あとの回で思いきれます。</p></div></li>
 </ul>
@@ -263,7 +263,7 @@ a.gh-howto-open{cursor:pointer;white-space:nowrap;}
 <div id="show" hidden><button id="showX" aria-label="とじる">✕</button><div id="showIn"></div></div>
 <div id="book" hidden><button id="bookX" aria-label="とじる">✕</button><div id="bookIn"></div></div>
 <script>// 20秒たっても始まらない時は、読みこみ直すボタンを出す
-setTimeout(() => { if (window.G) return; const b = document.createElement('button'); b.textContent = 'もう一度読みこむ'; b.style.cssText = 'position:fixed;left:50%;top:60%;transform:translateX(-50%);z-index:99;font:700 16px sans-serif;color:#2a1a04;background:#ffe45c;border:0;border-radius:99px;padding:14px 26px'; b.onclick = () => location.replace(location.pathname + '?r=' + Date.now()); document.body.append(b); const t = setInterval(() => { if (window.G) { b.remove(); clearInterval(t); } }, 500); }, 20000);</script><script src="scenes.js?v=20261230a"></script><script src="core.js?v=20261230a"></script><script src="body.js?v=20261230a"></script><script src="world.js?v=20261230a"></script><script src="pics.js?v=20261230a"></script><script src="worlds.js?v=20261230a"></script><script src="hori.js?v=20261230a"></script><script src="party.js?v=20261230a"></script><script src="fx.js?v=20261230a"></script><script src="episode2.js?v=20261230a"></script><script src="episode.js?v=20261230a"></script><script src="cut3.js?v=20261230a"></script><script src="extra2.js?v=20261230a"></script><script src="extra.js?v=20261230a"></script><script src="game.js?v=20261230a"></script><script src="pack.js?v=20261230a"></script>
+setTimeout(() => { if (window.G) return; const b = document.createElement('button'); b.textContent = 'もう一度読みこむ'; b.style.cssText = 'position:fixed;left:50%;top:60%;transform:translateX(-50%);z-index:99;font:700 16px sans-serif;color:#2a1a04;background:#ffe45c;border:0;border-radius:99px;padding:14px 26px'; b.onclick = () => location.replace(location.pathname + '?r=' + Date.now()); document.body.append(b); const t = setInterval(() => { if (window.G) { b.remove(); clearInterval(t); } }, 500); }, 20000);</script><script src="scenes.js?v=20261230b"></script><script src="core.js?v=20261230b"></script><script src="body.js?v=20261230b"></script><script src="world.js?v=20261230b"></script><script src="pics.js?v=20261230b"></script><script src="worlds.js?v=20261230b"></script><script src="hori.js?v=20261230b"></script><script src="party.js?v=20261230b"></script><script src="fx.js?v=20261230b"></script><script src="episode2.js?v=20261230b"></script><script src="episode.js?v=20261230b"></script><script src="cut3.js?v=20261230b"></script><script src="extra2.js?v=20261230b"></script><script src="extra.js?v=20261230b"></script><script src="game.js?v=20261230b"></script><script src="pack.js?v=20261230b"></script>
 <script>
 (() => { // 部品を、まとめたファイルから取り出して読みこむ（ダブルクリックで開けるように）
   const im = {}; for (const [k, t] of Object.entries(PACK.js)) im[k] = URL.createObjectURL(new Blob([t], { type: 'text/javascript' }));
